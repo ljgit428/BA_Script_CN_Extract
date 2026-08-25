@@ -1,9 +1,8 @@
-=== 自由会话 83306085430 ===
+自由会话——FieldSeason 833 83306085430
 
-场景：FieldSeason 833 · FieldDate 83306 · Field833/Field_833_Zone08
-说话人：伊吕波
-触发器：DialogTrigger_Basic_8（场景 83306080）
-世界地图区域：71
+地点: 万魔殿帐篷
+主视角: 阳奈
+互动角色: 伊吕波
+触发器: DialogTrigger_Basic_8（场景 83306080）
 
---- 阶段 0 ---
 伊吕波: 幸好只是个小插曲。

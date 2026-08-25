@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -41,33 +42,110 @@ DEFAULT_REACTION_OUTPUT_DIR = RESULT_SCENARIO_DIR / "scenario_texts_with_reactio
 DEFAULT_REPORT_DIR = RESULT_SCENARIO_DIR / "scenario_text_reports"
 DEFAULT_REACTION_REPORT_DIR = RESULT_SCENARIO_DIR / "scenario_text_reaction_reports"
 
-REACTION_EMOTION_MAP = {
-    "[땀]": "冒汗",
-    "[!]": "露出惊讶的表情",
-    "[?]": "露出疑惑的表情",
-    "[?!]": "露出惊讶又困惑的表情",
-    "[반짝]": "眼神闪亮",
-    "[음표]": "语气轻快，显得心情很好",
-    "[재잘]": "叽叽喳喳",
-    "[빠직]": "额头冒出青筋",
-    "[하트]": "冒出爱心",
-    "[세로선]": "头上浮现黑线",
-    "[스팀]": "气得冒蒸汽",
-    "[훌쩍]": "抽泣",
-    "[zzz]": "困得快睡着",
-    "[딴생각]": "开始走神",
-    "[한숨]": "叹气",
-    "[속상함]": "显得郁闷",
-    "[전구]": "灵光一现",
-    "[///]": "脸红",
-    "[…]": "陷入沉默",
-    "[...]": "陷入沉默",
-    "?!": "露出惊讶又困惑的表情",
-    "?": "露出疑惑的表情",
-    "!": "露出惊讶的表情",
-    "…": "陷入沉默",
-    "...": "陷入沉默",
+# 心情描写词表（基于对全部剧情中各标签实际语境的抽样研究归纳）。
+# 描写原则：写可见的神态动作，让对白本身传达情绪；标点已经表达过的
+# 情绪不再复述（问句后只补“歪着头”之类的肢体反应，不重复“疑惑”）。
+#
+# 每个标签分两种呈现模式：
+# - "dialogue"：同一记录有对白时，作为说话时的神态追加在对白之后；
+# - "silent"：无对白的独立反应镜头。
+# 模式内按插入顺序检查线索键："question"/"exclaim"/"trail" 表示本行对白
+# 含有对应标点时优先选用的写法，"default" 兜底。同组候选词按记录内容做
+# 确定性轮换（crc32），避免整部剧情反复出现同一句。
+REACTION_MOOD_TABLE: dict[str, dict[str, dict[str, tuple[str, ...]]]] = {
+    "[땀]": {
+        "dialogue": {"default": ("尴尬地冒了冷汗", "额角挂着汗珠")},
+        "silent": {"default": ("尴尬地冒出冷汗", "为难地擦了擦汗")},
+    },
+    "[!]": {
+        "dialogue": {
+            "exclaim": ("瞪大了眼睛", "吃惊地睁大眼睛"),
+            "default": ("吓了一跳",),
+        },
+        "silent": {"default": ("猛地一怔", "吓得浑身一震")},
+    },
+    "[?]": {
+        "dialogue": {"question": ("歪着头",), "default": ("一脸不解地眨了眨眼",)},
+        "silent": {"default": ("满脸不解地歪着头",)},
+    },
+    "[?!]": {
+        "dialogue": {
+            "exclaim": ("一脸难以置信", "惊得瞪圆了眼睛"),
+            "question": ("又惊又疑地瞪大了眼睛",),
+            "default": ("又惊又疑地瞪大眼睛",),
+        },
+        "silent": {"default": ("愣在原地，满脸惊疑",)},
+    },
+    "[반짝]": {
+        "dialogue": {"default": ("眼睛亮晶晶的", "两眼放光")},
+        "silent": {"default": ("双眼闪闪发亮，满怀期待",)},
+    },
+    "[음표]": {
+        "dialogue": {"default": ("语气轻快活泼", "心情很好地哼着调子")},
+        "silent": {"default": ("心情不错地哼起了歌",)},
+    },
+    "[재잘]": {
+        "dialogue": {"default": ("兴奋地说个不停",)},
+        "silent": {"default": ("叽叽喳喳地说个不停",)},
+    },
+    "[속상함]": {
+        "dialogue": {"default": ("显得有些委屈", "神情低落")},
+        "silent": {"default": ("闷闷不乐", "垂头丧气")},
+    },
+    "[///]": {
+        "dialogue": {"default": ("羞红了脸", "脸颊绯红")},
+        "silent": {"default": ("红着脸低下头",)},
+    },
+    "[한숨]": {
+        "dialogue": {"default": ("无奈地叹了口气",)},
+        "silent": {"default": ("轻轻叹了口气", "叹了口气")},
+    },
+    "[빠직]": {
+        "dialogue": {"default": ("额角爆出青筋",)},
+        "silent": {"default": ("气得额头青筋直跳",)},
+    },
+    "[하트]": {
+        "dialogue": {"default": ("眼里冒着爱心",)},
+        "silent": {"default": ("满眼都是爱心",)},
+    },
+    "[세로선]": {
+        "dialogue": {"default": ("顿时蔫了下来",)},
+        "silent": {"default": ("垂头丧气", "头顶垂下黑线")},
+    },
+    "[스팀]": {
+        "dialogue": {"default": ("气得头顶直冒蒸汽",)},
+        "silent": {"default": ("气得浑身冒蒸汽",)},
+    },
+    "[훌쩍]": {
+        "dialogue": {"default": ("带着哭腔",)},
+        "silent": {"default": ("抽抽搭搭地哭了起来", "眼泪汪汪")},
+    },
+    "[전구]": {
+        "dialogue": {"default": ("眼睛一亮",)},
+        "silent": {"default": ("灵光一现", "头顶仿佛亮起了灯泡")},
+    },
+    "[zzz]": {
+        "dialogue": {"default": ("困得眼皮打架",)},
+        "silent": {"default": ("打起了瞌睡",)},
+    },
+    "[딴생각]": {
+        "dialogue": {"default": ("思绪飘到了别处",)},
+        "silent": {"default": ("开始走神",)},
+    },
 }
+# 省略号家族：对白里已有"……"时只表示话音停顿，否则是欲言又止的沉默。
+_ELLIPSIS_MOOD = {
+    "dialogue": {
+        "trail": ("话音顿了顿",),
+        "default": ("欲言又止", "一时语塞"),
+    },
+    "silent": {"default": ("沉默了片刻", "一时说不出话", "没有接话")},
+}
+for _tag in ("[…]", "[...]", "…", "..."):
+    REACTION_MOOD_TABLE[_tag] = _ELLIPSIS_MOOD
+# 裸标点变体与带括号的含义相同。
+for _bracketed, _bare in (("[!]", "!"), ("[?]", "?"), ("[?!]", "?!")):
+    REACTION_MOOD_TABLE[_bare] = REACTION_MOOD_TABLE[_bracketed]
 
 # Only retain actions with a reliable visible meaning. Generic animation controls
 # such as `jump` and `greeting` are intentionally ignored instead of guessed.
@@ -96,10 +174,38 @@ def _reaction_role_name(
     return role_map.get(raw_role.strip(), raw_role.strip())
 
 
-def reaction_emotion_label(value: str, has_dialogue: bool) -> str | None:
-    if value == "[음표]":
-        return "语气轻快，显得心情很好" if has_dialogue else "显得心情愉快"
-    return REACTION_EMOTION_MAP.get(value)
+def _dialogue_cues(text: str) -> set[str]:
+    """从本行中文对白里提取标点情绪线索。"""
+    cues: set[str] = set()
+    if "？" in text or "?" in text:
+        cues.add("question")
+    if "！" in text or "!" in text:
+        cues.add("exclaim")
+    if "……" in text or "…" in text or "..." in text:
+        cues.add("trail")
+    return cues
+
+
+def _pick_mood_word(variants: tuple[str, ...], salt: str) -> str:
+    return variants[zlib.crc32(salt.encode("utf-8")) % len(variants)]
+
+
+def reaction_mood_label(
+    value: str,
+    has_dialogue: bool,
+    dialogue_text: str = "",
+    salt: str = "",
+) -> str | None:
+    """按呈现模式和本行标点线索选取心情描写词；未收录的标签返回 None。"""
+    entry = REACTION_MOOD_TABLE.get(value)
+    if entry is None:
+        return None
+    mode_entry = entry["dialogue" if has_dialogue else "silent"]
+    cues = _dialogue_cues(dialogue_text)
+    for key, variants in mode_entry.items():
+        if key == "default" or key in cues:
+            return _pick_mood_word(variants, salt or value)
+    return mode_entry["default"][0]
 
 
 
@@ -108,6 +214,7 @@ def reaction_lines_for_row(
     role_map: dict[str, str],
     resolver: CharacterNameResolver | None = None,
     has_dialogue: bool = False,
+    dialogue_text: str = "",
     diagnostics: dict[str, Any] | None = None,
 ) -> list[str]:
     """把可识别的纯表情/动作演出转成独立的自然语言反应行。
@@ -119,6 +226,7 @@ def reaction_lines_for_row(
     role_order: list[str] = []
     effects: defaultdict[str, list[str]] = defaultdict(list)
     has_wait = False
+    row_salt = "\n".join(script_lines)
 
     for line in script_lines:
         role_match = re.match(r"^(\d+);([^;]+);", line)
@@ -143,7 +251,7 @@ def reaction_lines_for_row(
             continue
 
         if action == "em":
-            label = reaction_emotion_label(value, has_dialogue)
+            label = reaction_mood_label(value, has_dialogue, dialogue_text, f"{role_id}:{row_salt}")
             if label:
                 effects[role_id].append(label)
             elif value and diagnostics is not None:
@@ -695,6 +803,7 @@ def convert_rows(
                 role_map,
                 resolver=resolver,
                 has_dialogue=bool(events and translation),
+                dialogue_text=simplify(translation, converter) if translation else "",
                 diagnostics=diagnostics,
             )
             if include_reactions

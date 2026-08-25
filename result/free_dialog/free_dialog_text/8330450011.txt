@@ -1,9 +1,8 @@
-=== 自由会话 8330450011 ===
+自由会话——FieldSeason 833 8330450011
 
-场景：FieldSeason 833 · FieldDate 83304 · Field833/Field_833_Zone03
-说话人：千夏
-触发器：DialogTrigger_Basic_3（场景 83304500）
-世界地图区域：40
+地点: 委员长室
+主视角: 阳奈
+互动角色: 千夏
+触发器: DialogTrigger_Basic_3（场景 83304500）
 
---- 阶段 0 ---
 千夏: 训练准备得很完美。

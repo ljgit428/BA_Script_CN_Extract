@@ -1,8 +1,6 @@
-=== 自由会话 83399901 ===
+自由会话——FieldSeason 833 83399901
 
-场景：FieldSeason 833 · FieldDate 83399 · 场景 npctest
-说话人：互动路人
-触发器：DialogTrigger_Basic_10（场景 npctest）；DialogTrigger_Basic_11（场景 npctest）；DialogTrigger_Basic_12（场景 npctest） 等 26 项
+说话人: 互动路人
+触发器: DialogTrigger_Basic_10（场景 npctest）；DialogTrigger_Basic_11（场景 npctest）；DialogTrigger_Basic_12（场景 npctest） 等 26 项
 
---- 阶段 0 ---
 互动路人（疑问）: [无本地化文本]

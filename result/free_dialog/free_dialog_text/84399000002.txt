@@ -1,8 +1,7 @@
-=== 自由会话 84399000002 ===
+自由会话——千年EXPO 84399000002
 
-场景：千年EXPO · FieldDate 84399 · Field843/Field_843_Zone07
-说话人：互动路人
-触发器：DialogTrigger_Basic_4_Upset（场景 8430310）；DialogTrigger_Basic_Common_Upset（场景 8430010）；DialogTrigger_Basic_Common_Upset（场景 8439999）
+地点: 千年校园
+说话人: 互动路人
+触发器: DialogTrigger_Basic_4_Upset（场景 8430310）；DialogTrigger_Basic_Common_Upset（场景 8430010）；DialogTrigger_Basic_Common_Upset（场景 8439999）
 
---- 阶段 0 ---
 互动路人（不满）: [속상함]

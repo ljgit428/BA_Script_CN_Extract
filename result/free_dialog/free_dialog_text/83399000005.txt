@@ -1,8 +1,7 @@
-=== 自由会话 83399000005 ===
+自由会话——FieldSeason 833 83399000005
 
-场景：FieldSeason 833 · FieldDate 83399 · Field833/Field_833_Zone10
-说话人：互动路人
-触发器：DialogTrigger_Basic_13（场景 83306090）；DialogTrigger_Basic_5（场景 83306010）；DialogTrigger_Basic_5（场景 83306020） 等 10 项
+地点: 派对会场
+说话人: 互动路人
+触发器: DialogTrigger_Basic_13（场景 83306090）；DialogTrigger_Basic_5（场景 83306010）；DialogTrigger_Basic_5（场景 83306020） 等 10 项
 
---- 阶段 0 ---
 互动路人（感叹）: [!]

@@ -1,8 +1,7 @@
-=== 自由会话 83399000004 ===
+自由会话——FieldSeason 833 83399000004
 
-场景：FieldSeason 833 · FieldDate 83399 · Field833/Field_833_Zone05
-说话人：互动路人
-触发器：DialogTrigger_Basic_12（场景 83306090）；DialogTrigger_Basic_4（场景 83306010）；DialogTrigger_Basic_4（场景 83306020） 等 11 项
+地点: 琴房
+说话人: 互动路人
+触发器: DialogTrigger_Basic_12（场景 83306090）；DialogTrigger_Basic_4（场景 83306010）；DialogTrigger_Basic_4（场景 83306020） 等 11 项
 
---- 阶段 0 ---
 互动路人（爱心）: [하트]

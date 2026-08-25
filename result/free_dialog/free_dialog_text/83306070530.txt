@@ -1,9 +1,8 @@
-=== 自由会话 83306070530 ===
+自由会话——FieldSeason 833 83306070530
 
-场景：FieldSeason 833 · FieldDate 83306 · Field833/Field_833_Zone07
-说话人：风纪委员士兵(SG)
-触发器：DialogTrigger_Basic_9（场景 83306070）
-世界地图区域：70
+地点: 急救医学部室
+主视角: 阳奈
+互动角色: 风纪委员士兵(SG)
+触发器: DialogTrigger_Basic_9（场景 83306070）
 
---- 阶段 0 ---
 风纪委员士兵(SG): 好羡慕……

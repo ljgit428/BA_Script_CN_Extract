@@ -65,6 +65,8 @@
 
 ## 与生成器的整合
 
-`script/free_dialog/generate_free_dialog.py` 已读取本 JSON：正文输出 `角色: 台词`，
+`script/free_dialog/generate_free_dialog.py` 已读取本 JSON：标题行 `自由会话——<活动名> <GroupId>`，
+元信息含 `地点:`（世界地图区域地名）、`主视角:`（`pov_cn`，FieldDate 关联主角）、
+`互动角色:`（说话人中除去主视角的部分）、`触发器:`，正文输出 `角色: 台词`，
 说话人优先取 `speaker_by_target_index`（按 TargetIndex，唯一人名），缺失时用 `speakers_cn` 聚合、
 再回退 FieldDate 推断，最后才显示 `TargetIndex N`。相关 CLI 参数：`--speakers`。

@@ -272,12 +272,12 @@ result/free_dialog/
 
 每个 TXT 包含：
 
-- 标题行 `=== 自由会话 <GroupId> ===`，随后是场景信息（FieldSeason 名称、`FieldDate`、ArtLevel 场景资源）与其他信息（说话人、触发器、世界地图区域）
-- “谁说什么”的对白记录，每行 `角色: 台词` 且只有一个说话人；非 Talk 类型在角色名后标注（如 `（内心独白）`）
+- 标题行 `自由会话——<活动名> <GroupId>`（与羁绊剧情/Momotalk 一致的”X——Y 编号”样式），随后是元信息：`地点:`（由 `FieldWorldMapZoneExcelTable` 的 `LocalizeCode` 经 `LocalizeExcelTable` 解析出的可读地名，如”学生餐厅”；无地名时回退 ArtLevel 资源路径）、`主视角:`（FieldDate 关联活动主角，833=阳奈、843=圣亚/宁瑠；自由会话即主视角与其他角色的对白）、`互动角色:`（除主视角外的说话人，纯主视角独白时为”无”）、`触发器:`
+- 正文为 Momotalk 式对白流：每行 `角色: 台词` 且只有一个说话人，消息间以空行分隔；非 Talk 类型在角色名后标注（如 `（内心独白）`）；若主视角出现在多人对话中，其台词额外标注 `（主视角）`
 - 说话人来自 `result/free_dialog/free_dialog_speakers.json`（由 `script/free_dialog/extract_field_speakers.py` 解析 GL designlevel 场景 bundle 得到）：优先 `targets` 精确 NPC（顺序即 `TargetIndex`），其次父节点 NPC、触发器名标注，通用池为互动路人，空 targets 的步骤触发器为 FieldDate 关联主角（833=阳奈、843=圣亚/宁瑠）的独白；没有老师参与。缺失时回退 `FieldDate` 角色图标推断，再退回 `TargetIndex`
 - `LocalizeTW` 转换后的简体中文；若繁中为空则回退到 `LocalizeKR`
 
-例如 `84300300310.txt` 会输出场景头（千年EXPO · FieldDate 84300 · Field843/Field_843_Zone02）与说话人“宁瑠、莉央”，正文按阶段输出 `宁瑠: 千年博览会的悲剧收场？`、`莉央: […]` 等对白。`843` 已标记为“千年EXPO”；其他未建立中文名称映射的 Field 会显示原始 `FieldSeasonId`。
+例如 `84300300310.txt` 输出标题”自由会话——千年EXPO 84300300310”、`地点: 地下道`、`说话人: 宁瑠、莉央`，正文输出 `宁瑠: 千年博览会的悲剧收场？`、`莉央: […]` 等对白。583 段中 568 段能解析出可读地点；`843` 已标记为”千年EXPO”，其他未建立中文名称映射的 Field 会显示原始 `FieldSeasonId`。
 
 说话人映射的生成方式见 `result/free_dialog/README_speakers.md`：
 
@@ -400,4 +400,10 @@ AI 压缩通讯稿的详细格式和保留规则见：
 
 ```text
 script/Momotalk/Momotalk-message-spec.md
+```
+
+带反应文本中心情描写词的选取依据和修改注意事项见：
+
+```text
+script/scenario/reaction-mood-spec.md
 ```

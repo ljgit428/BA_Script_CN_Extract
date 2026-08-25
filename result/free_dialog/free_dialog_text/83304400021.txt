@@ -1,9 +1,8 @@
-=== 自由会话 83304400021 ===
+自由会话——FieldSeason 833 83304400021
 
-场景：FieldSeason 833 · FieldDate 83304 · Field833/Field_833_Zone07
-说话人：伊吹
-触发器：DialogTrigger_Basic_8（场景 83304400）
-世界地图区域：39
+地点: 急救医学部室
+主视角: 阳奈
+互动角色: 伊吹
+触发器: DialogTrigger_Basic_8（场景 83304400）
 
---- 阶段 0 ---
 伊吹: 伊吹！已经完全不痛了唷！

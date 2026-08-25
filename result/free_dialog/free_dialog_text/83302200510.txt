@@ -1,9 +1,8 @@
-=== 自由会话 83302200510 ===
+自由会话——FieldSeason 833 83302200510
 
-场景：FieldSeason 833 · FieldDate 83302 · Field833/Field_833_Zone06
-说话人：茱莉
-触发器：DialogTrigger_Basic_3（场景 83302200）
-世界地图区域：18
+地点: 学生餐厅
+主视角: 阳奈
+互动角色: 茱莉
+触发器: DialogTrigger_Basic_3（场景 83302200）
 
---- 阶段 0 ---
 茱莉: 风华前辈，请一定要平安无事…

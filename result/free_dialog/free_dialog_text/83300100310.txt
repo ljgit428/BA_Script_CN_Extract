@@ -1,14 +1,12 @@
-=== 自由会话 83300100310 ===
+自由会话——FieldSeason 833 83300100310
 
-场景：FieldSeason 833 · FieldDate 83300 · Field833/Field_833_Zone02
-说话人：风纪委员士兵(SG)
-触发器：DialogTrigger_Basic_3（场景 83300100）；DialogTrigger_Basic（场景 83300100）
-世界地图区域：1
+地点: 风纪委员会走廊
+主视角: 阳奈
+互动角色: 风纪委员士兵(SG)
+触发器: DialogTrigger_Basic_3（场景 83300100）；DialogTrigger_Basic（场景 83300100）
 
---- 阶段 0 ---
 风纪委员士兵(SG): 真的吗！？
 那个传闻是真的吗？
 
---- 阶段 1 ---
 风纪委员士兵(SG): 那还用说…！
 当然是真的！

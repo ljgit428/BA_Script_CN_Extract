@@ -1,9 +1,8 @@
-=== 自由会话 83304400010 ===
+自由会话——FieldSeason 833 83304400010
 
-场景：FieldSeason 833 · FieldDate 83304 · Field833/Field_833_Zone07
-说话人：千夏
-触发器：DialogTrigger_Basic_3（场景 83304400）
-世界地图区域：39
+地点: 急救医学部室
+主视角: 阳奈
+互动角色: 千夏
+触发器: DialogTrigger_Basic_3（场景 83304400）
 
---- 阶段 0 ---
 千夏: 希望伤口不会恶化…

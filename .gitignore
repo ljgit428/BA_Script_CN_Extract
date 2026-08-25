@@ -25,6 +25,8 @@
 /result/Momotalk/*combined*/**
 /result/bond_story/*combined*/
 /result/bond_story/*combined*/**
+# Intermediate per-Group splits are regenerated locally.
+/result/scenario/all_scenarios/
 /result/**/reports/
 /result/**/reports/**
 /result/**/*reports/

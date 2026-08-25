@@ -32,6 +32,7 @@ SCENE_INPUT = RAW_EXCEL_DIR / "FieldSceneExcelTable.json"
 WORLD_MAP_INPUT = RAW_EXCEL_DIR / "FieldWorldMapZoneExcelTable.json"
 DATE_INPUT = RAW_EXCEL_DIR / "FieldDateExcelTable.json"
 NAME_INPUT = PROJECT_ROOT / "raw" / "ba-data-global" / "DB" / "ScenarioCharacterNameExcelTable.json"
+LOCALIZE_INPUT = PROJECT_ROOT / "raw" / "ba-data-global" / "DB" / "LocalizeExcelTable.json"
 SPEAKER_MAP_INPUT = RESULT_DIR / "free_dialog_speakers.json"
 
 # 已确认的 FieldSeason 中文名称。未收录的季节只输出原始 FieldSeasonId。
@@ -234,6 +235,26 @@ def scene_of_instance(
     return scene_index.get(scene_id) if scene_id != "unknown" else None
 
 
+def build_place_names(
+    world_map_rows: list[dict[str, Any]],
+    localize_rows: list[dict[str, Any]],
+    converter: OpenCC,
+) -> dict[str, str]:
+    """ResultFieldScene -> 可读地点名（LocalizeCode 经 LocalizeExcelTable 转繁中再转简体）。"""
+    localize = {
+        row.get("Key"): converter.convert(str(row.get("Tw") or ""))
+        for row in localize_rows
+        if row.get("Key") is not None
+    }
+    places: dict[str, set[str]] = defaultdict(set)
+    for row in world_map_rows:
+        scene = as_id(row.get("ResultFieldScene"))
+        name = localize.get(row.get("LocalizeCode"))
+        if scene != "unknown" and name:
+            places[scene].add(name)
+    return {scene: "、".join(sorted(names)) for scene, names in places.items()}
+
+
 def clear_owned_outputs(output_dir: Path) -> None:
     marker = output_dir / ".free_dialog.generated"
     if not marker.exists():
@@ -271,6 +292,7 @@ def generate(
     world_map_rows = load_rows(world_map_path) if world_map_path.exists() else []
     date_rows = load_rows(date_path) if date_path.exists() else []
     name_rows = load_rows(name_path) if name_path.exists() else []
+    localize_rows = load_rows(LOCALIZE_INPUT) if LOCALIZE_INPUT.exists() else []
     speaker_map = load_speaker_map(speaker_map_path)
 
     grouped: dict[str, list[tuple[int, dict[str, Any]]]] = defaultdict(list)
@@ -281,6 +303,7 @@ def generate(
     zone_index = build_zone_index(world_map_rows)
     date_index = build_date_index(date_rows)
     character_names = build_character_names(name_rows, converter)
+    place_names = build_place_names(world_map_rows, localize_rows, converter)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -313,56 +336,69 @@ def generate(
         speaker_entry = speaker_map.get(group_id) or {}
         speakers = [name for name in speaker_entry.get("speakers_cn") or [] if name and name != "(未确定)"]
         instances = speaker_entry.get("instances") or []
-        header_scene_parts = [season_name]
-        if date_id:
-            header_scene_parts.append(f"FieldDate {date_id}")
+        pov = speaker_entry.get("pov_cn")
+        interact = [name for name in speakers if name != pov]
+
+        # 地点：优先说话人实例的场景，其次 GroupId 前缀推导的场景；无地名时回退资源路径
+        candidate_scenes: list[str] = []
         if scene_id:
-            header_scene_parts.append(str(scene.get("ArtLevelPath") or scene.get("DesignLevelPath") or scene_id))
-        elif instances:
-            instance_scene = scene_of_instance(instances[0], scene_index)
-            header_scene_parts.append(
-                str((instance_scene or {}).get("ArtLevelPath") or f"场景 {instances[0].get('scene')}")
-            )
+            candidate_scenes.append(scene_id)
+        for instance in instances:
+            instance_scene = as_id(instance.get("scene"))
+            if instance_scene != "unknown" and instance_scene not in candidate_scenes:
+                candidate_scenes.append(instance_scene)
+        place = next((place_names[s] for s in candidate_scenes if s in place_names), "")
+        resource = str(scene.get("ArtLevelPath") or "") if scene else ""
+        if not resource:
+            for instance in instances:
+                instance_scene = scene_of_instance(instance, scene_index)
+                resource = str((instance_scene or {}).get("ArtLevelPath") or "")
+                if resource:
+                    break
+
         lines = [
-            f"=== 自由会话 {group_id} ===",
+            f"自由会话——{season_name} {group_id}",
             "",
-            f"场景：{' · '.join(header_scene_parts)}",
         ]
-        if speakers:
-            lines.append(f"说话人：{cap_join(speakers, 6)}")
+        if place:
+            lines.append(f"地点: {place}")
+        elif resource:
+            lines.append(f"地点: {resource}")
+        if pov:
+            lines.append(f"主视角: {pov}")
+            lines.append(f"互动角色: {'、'.join(interact) if interact else '无'}")
+        elif speakers:
+            lines.append(f"说话人: {cap_join(speakers, 6)}")
         elif date_character:
-            lines.append(f"关联角色：{date_character}（FieldDate 推断）")
-        if instances:
-            trigger_parts = sorted(
-                {
-                    f"{instance.get('trigger')}（场景 {instance.get('scene')}）"
-                    for instance in instances
-                    if instance.get("trigger")
-                }
-            )
-            lines.append(f"触发器：{cap_join(trigger_parts, 3, '；')}")
-        if world_map_zones:
-            zone_ids = "、".join(as_id(row.get("Id")) for row in world_map_zones)
-            lines.append(f"世界地图区域：{zone_ids}")
+            lines.append(f"关联角色: {date_character}（FieldDate 推断）")
+        trigger_parts = sorted(
+            {
+                f"{instance.get('trigger')}（场景 {instance.get('scene')}）"
+                for instance in instances
+                if instance.get("trigger")
+            }
+        )
+        if trigger_parts:
+            lines.append(f"触发器: {cap_join(trigger_parts, 3, '；')}")
         lines.append("")
 
-        current_phase = None
         for _, row in sorted(entries, key=lambda item: (int(item[1].get("Phase") or 0), item[0])):
-            phase = row.get("Phase")
             dialog_type = as_id(row.get("DialogType"))
-            if phase != current_phase:
-                if current_phase is not None:
-                    lines.append("")
-                lines.append(f"--- 阶段 {phase} ---")
-                current_phase = phase
             speaker = row_speaker(speaker_entry, row.get("TargetIndex"), date_character)
             type_name = DIALOG_TYPE_NAMES.get(dialog_type, dialog_type)
+            tags = []
+            # 混合对话中标注主视角的台词（纯主视角独白组由头部说明，不逐行标注）
+            if pov and len(speakers) > 1 and speaker == pov:
+                tags.append("主视角")
             if dialog_type != "Talk":
-                speaker = f"{speaker}（{type_name}）"
+                tags.append(type_name)
+            if tags:
+                speaker = f"{speaker}（{'·'.join(tags)}）"
             text = simplify(row.get("LocalizeTW"), converter)
             if not text:
                 text = simplify(row.get("LocalizeKR"), converter)
             lines.append(f"{speaker}: {text or '[无本地化文本]'}")
+            lines.append("")
         lines.append("")
 
         destination = output_dir / filename
@@ -382,6 +418,7 @@ def generate(
                 "character_name": date_character,
                 "has_character_name": bool(date_character),
                 "scene_resource": (scene or {}).get("ArtLevelPath", ""),
+                "place_name": place,
                 "world_map_zone_ids": [as_id(row.get("Id")) for row in world_map_zones],
                 "world_map_zone_group_ids": [as_id(row.get("GroupId")) for row in world_map_zones],
                 "linked_interaction_ids": [

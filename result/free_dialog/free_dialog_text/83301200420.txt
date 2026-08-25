@@ -1,9 +1,8 @@
-=== 自由会话 83301200420 ===
+自由会话——FieldSeason 833 83301200420
 
-场景：FieldSeason 833 · FieldDate 83301 · Field833/Field_833_Zone09
-说话人：绮罗罗
-触发器：DialogTrigger_Basic_8（场景 83301200）
-世界地图区域：9
+地点: 教室
+主视角: 阳奈
+互动角色: 绮罗罗
+触发器: DialogTrigger_Basic_8（场景 83301200）
 
---- 阶段 0 ---
 绮罗罗: 啊哈哈！温泉！真令人期待～！

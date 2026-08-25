@@ -1,9 +1,8 @@
-=== 自由会话 83304300032 ===
+自由会话——FieldSeason 833 83304300032
 
-场景：FieldSeason 833 · FieldDate 83304 · Field833/Field_833_Zone09
-说话人：风纪委员士兵(SG)
-触发器：DialogTrigger_Basic_9（场景 83304300）
-世界地图区域：38
+地点: 教室
+主视角: 阳奈
+互动角色: 风纪委员士兵(SG)
+触发器: DialogTrigger_Basic_9（场景 83304300）
 
---- 阶段 0 ---
 风纪委员士兵(SG): 委员长，您辛苦了！
