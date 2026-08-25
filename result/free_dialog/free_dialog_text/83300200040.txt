@@ -1,9 +1,8 @@
-=== 自由会话 83300200040 ===
+自由会话——FieldSeason 833 83300200040
 
-场景：FieldSeason 833 · FieldDate 83300 · Field833/Field_833_Zone06
-说话人：温泉开发部士兵(GL)
-触发器：DialogTrigger_Basic（场景 83300200）
-世界地图区域：2
+地点: 学生餐厅
+主视角: 阳奈
+互动角色: 温泉开发部士兵(GL)
+触发器: DialogTrigger_Basic（场景 83300200）
 
---- 阶段 1 ---
 温泉开发部士兵(GL): 温泉的力量真厉害！

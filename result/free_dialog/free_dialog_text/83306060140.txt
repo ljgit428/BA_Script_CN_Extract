@@ -1,9 +1,8 @@
-=== 自由会话 83306060140 ===
+自由会话——FieldSeason 833 83306060140
 
-场景：FieldSeason 833 · FieldDate 83306 · Field833/Field_833_Zone06
-说话人：风纪委员士兵(SG)
-触发器：DialogTrigger_Basic_7（场景 83306060）
-世界地图区域：69
+地点: 学生餐厅
+主视角: 阳奈
+互动角色: 风纪委员士兵(SG)
+触发器: DialogTrigger_Basic_7（场景 83306060）
 
---- 阶段 0 ---
 风纪委员士兵(SG): 唔，唔唔…

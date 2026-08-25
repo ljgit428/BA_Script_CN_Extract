@@ -1,9 +1,8 @@
-=== 自由会话 83300400099 ===
+自由会话——FieldSeason 833 83300400099
 
-场景：FieldSeason 833 · FieldDate 83300 · Field833/Field_833_Zone05
-说话人：风华
-触发器：DialogTrigger_Basic（场景 83302200）
-世界地图区域：5
+地点: 琴房
+主视角: 阳奈
+互动角色: 风华
+触发器: DialogTrigger_Basic（场景 83302200）
 
---- 阶段 0 ---
 风华（不满）: [속상함]

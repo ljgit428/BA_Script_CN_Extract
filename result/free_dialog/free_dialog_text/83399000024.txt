@@ -1,6 +1,4 @@
-=== 自由会话 83399000024 ===
+自由会话——FieldSeason 833 83399000024
 
-场景：FieldSeason 833 · FieldDate 83399
 
---- 阶段 0 ---
 TargetIndex 0（感叹）: [!]

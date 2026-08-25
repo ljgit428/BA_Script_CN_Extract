@@ -1,9 +1,8 @@
-=== 自由会话 83303400150 ===
+自由会话——FieldSeason 833 83303400150
 
-场景：FieldSeason 833 · FieldDate 83303 · Field833/Field_833_Zone07
-说话人：飞车党少女(HMG)
-触发器：DialogTrigger_Basic（场景 83303400）
-世界地图区域：32
+地点: 急救医学部室
+主视角: 阳奈
+互动角色: 飞车党少女(HMG)
+触发器: DialogTrigger_Basic（场景 83303400）
 
---- 阶段 0 ---
 飞车党少女(HMG): 真要命…

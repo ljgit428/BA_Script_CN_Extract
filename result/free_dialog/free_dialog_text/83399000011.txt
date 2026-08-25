@@ -1,8 +1,7 @@
-=== 自由会话 83399000011 ===
+自由会话——FieldSeason 833 83399000011
 
-场景：FieldSeason 833 · FieldDate 83399 · Field833/Field_833_Zone02
-说话人：互动路人
-触发器：DialogTrigger_Location_1（场景 83304200）
+地点: 风纪委员会走廊
+说话人: 互动路人
+触发器: DialogTrigger_Location_1（场景 83304200）
 
---- 阶段 0 ---
 互动路人（内心独白）: （不能去这个地方）

@@ -1,9 +1,8 @@
-=== 自由会话 83305300020 ===
+自由会话——FieldSeason 833 83305300020
 
-场景：FieldSeason 833 · FieldDate 83305 · Field833/Field_833_Zone10
-说话人：瀬奈
-触发器：DialogTrigger_Basic_1（场景 83305300）
-世界地图区域：50
+地点: 派对会场
+主视角: 阳奈
+互动角色: 瀬奈
+触发器: DialogTrigger_Basic_1（场景 83305300）
 
---- 阶段 0 ---
 瀬奈: 好像不是享受悠闲的时候。

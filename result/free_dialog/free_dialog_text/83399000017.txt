@@ -1,14 +1,11 @@
-=== 自由会话 83399000017 ===
+自由会话——FieldSeason 833 83399000017
 
-场景：FieldSeason 833 · FieldDate 83399 · Field843/Field_843_Zone07
-说话人：互动路人
-触发器：DialogTrigger_Basic_Common_Full（场景 8430010）
+地点: 千年校园
+说话人: 互动路人
+触发器: DialogTrigger_Basic_Common_Full（场景 8430010）
 
---- 阶段 0 ---
 互动路人（爱心）: [하트]
 
---- 阶段 1 ---
 互动路人（闲聊）: [재잘]
 
---- 阶段 2 ---
 互动路人（汗）: [汗]

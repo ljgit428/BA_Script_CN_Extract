@@ -1,9 +1,8 @@
-=== 自由会话 83302100120 ===
+自由会话——FieldSeason 833 83302100120
 
-场景：FieldSeason 833 · FieldDate 83302 · Field833/Field_833_Zone03
-说话人：千夏
-触发器：DialogTrigger_Basic_2（场景 83302100）
-世界地图区域：17
+地点: 委员长室
+主视角: 阳奈
+互动角色: 千夏
+触发器: DialogTrigger_Basic_2（场景 83302100）
 
---- 阶段 0 ---
 千夏: 到底发生什么事了…

@@ -1,8 +1,6 @@
-=== 自由会话 83306060510 ===
+自由会话——FieldSeason 833 83306060510
 
-场景：FieldSeason 833 · FieldDate 83306 · Field833/Field_833_Zone06
-关联角色：阳奈（FieldDate 推断）
-世界地图区域：69
+地点: 学生餐厅
+关联角色: 阳奈（FieldDate 推断）
 
---- 阶段 0 ---
 阳奈: 看来今天也会很忙呢。

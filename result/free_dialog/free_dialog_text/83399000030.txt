@@ -1,8 +1,7 @@
-=== 自由会话 83399000030 ===
+自由会话——FieldSeason 833 83399000030
 
-场景：FieldSeason 833 · FieldDate 83399 · Field833/Field_833_Zone09
-说话人：互动路人
-触发器：DialogTrigger_Basic_2（场景 83306020）；DialogTrigger_Basic_2（场景 83306080）；DialogTrigger_Basic_3（场景 83306060） 等 5 项
+地点: 教室
+说话人: 互动路人
+触发器: DialogTrigger_Basic_2（场景 83306020）；DialogTrigger_Basic_2（场景 83306080）；DialogTrigger_Basic_3（场景 83306060） 等 5 项
 
---- 阶段 0 ---
 互动路人（MomoTalk）: [모모톡]

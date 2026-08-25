@@ -1,9 +1,8 @@
-=== 自由会话 83302600110 ===
+自由会话——FieldSeason 833 83302600110
 
-场景：FieldSeason 833 · FieldDate 83302 · Field833/Field_833_Zone01
-说话人：阳奈
-触发器：DialogTrigger_Basic（场景 83302600）
-世界地图区域：24
+地点: 阳奈的房间
+主视角: 阳奈
+互动角色: 无
+触发器: DialogTrigger_Basic（场景 83302600）
 
---- 阶段 0 ---
 阳奈（省略号）: […]

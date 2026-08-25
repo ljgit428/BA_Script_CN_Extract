@@ -1,9 +1,8 @@
-=== 自由会话 83301200430 ===
+自由会话——FieldSeason 833 83301200430
 
-场景：FieldSeason 833 · FieldDate 83301 · Field833/Field_833_Zone09
-说话人：绘里香
-触发器：DialogTrigger_Basic_9（场景 83301200）
-世界地图区域：9
+地点: 教室
+主视角: 阳奈
+互动角色: 绘里香
+触发器: DialogTrigger_Basic_9（场景 83301200）
 
---- 阶段 0 ---
 绘里香: 有机会用到温泉入浴券吗…

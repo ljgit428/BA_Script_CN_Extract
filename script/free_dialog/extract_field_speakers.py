@@ -42,6 +42,33 @@ def max_target_count(gid: int, table: dict) -> int:
     rows = table.get(gid) or []
     return max((int(r.get('TargetIndex') or 0) for r in rows), default=0) + 1
 
+def date_protagonist(gid) -> str | None:
+    """FieldDate 关联主角（空 targets 的通用触发器为该角色的独白/主视角）。"""
+    gs = str(gid)
+    if not (gs.isdigit() and len(gs) >= 5):
+        return None
+    season, date_id = gs[:3], gs[:5]
+    row = date_index.get((season, date_id))
+    if row is None:
+        same = [r for (s, d), r in date_index.items() if d == date_id]
+        if len(same) == 1:
+            row = same[0]
+    if row is None:
+        return None
+    for field, prefix in (
+        ('CharacterIconPath', 'Field_Student_Portrait_'),
+        ('DateResultSpinePath', 'CharacterSpine_'),
+    ):
+        value = str(row.get(field) or '')
+        if prefix in value:
+            token = value.split(prefix, 1)[1].split('/', 1)[0]
+            if token:
+                return token
+    return None
+
+# 触发器名中的角色标注白名单（en2name 之外的策划昵称）
+NAME_HINT_EXTRA = {'susang', 'Zunko'}
+
 # ---- 名称解析 ----
 name_rows = json.load(open(NAMETAB, encoding='utf-8-sig'))['DataList']
 spine2name, en2name = {}, {}
@@ -158,30 +185,6 @@ def scan_bundle(path):
         nm = name_of_go(go_of_tr.get(prev)) if prev is not None else '?'
         return (nm or '?').replace('Field_DesignLevel_', '')
 
-    # FieldDate 关联主角（空 targets 的通用触发器为该角色的独白）
-    def date_protagonist(gid):
-        gs = str(gid)
-        if not (gs.isdigit() and len(gs) >= 5):
-            return None
-        season, date_id = gs[:3], gs[:5]
-        row = date_index.get((season, date_id))
-        if row is None:
-            same = [r for (s, d), r in date_index.items() if d == date_id]
-            if len(same) == 1:
-                row = same[0]
-        if row is None:
-            return None
-        for field, prefix in (
-            ('CharacterIconPath', 'Field_Student_Portrait_'),
-            ('DateResultSpinePath', 'CharacterSpine_'),
-        ):
-            value = str(row.get(field) or '')
-            if prefix in value:
-                token = value.split(prefix, 1)[1].split('/', 1)[0]
-                if token:
-                    return token
-        return None
-
     rows = []
     for o in objs:
         if o.type.name != 'MonoBehaviour':
@@ -237,9 +240,6 @@ for b in BUNDLES:
     all_rows.extend(rows)
 
 # ---- 每实例解析出唯一说话人 ----
-# 触发器名中的角色标注白名单（en2name 之外的策划昵称）
-NAME_HINT_EXTRA = {'susang', 'Zunko'}
-
 def resolve_instance(r):
     """返回 (speakers, method)。每实例只取一个确定来源。"""
     if r['targets']:
@@ -307,8 +307,12 @@ for g in sorted(agg):
         # 通用池语义为随机互动 NPC 的环境气泡，不逐一列举各摆放点的目标
         spk_cn = ['互动路人'] if spk_cn else []
         by_idx = {str(idx): '互动路人' for idx in range(max_target_count(g, all_gids))}
+    # 主视角 = FieldDate 关联主角（自由会话为主视角角色与其他互动角色的对白）
+    pov_raw = None if is_pool else date_protagonist(g)
+    pov_name = cc.convert(cn(pov_raw)) if pov_raw and cn(pov_raw) else None
     out['groups'][str(g)] = {
         'in_table': g in all_gids,
+        'pov_cn': pov_name,
         'speakers_cn': spk_cn if spk_cn else ['(未确定)'],
         'speaker_by_target_index': dict(sorted(by_idx.items())),
         'instances': [{'scene': i['scene'], 'trigger': i['trigger'], 'method': i['method'],

@@ -1,9 +1,8 @@
-=== 自由会话 83306090110 ===
+自由会话——FieldSeason 833 83306090110
 
-场景：FieldSeason 833 · FieldDate 83306 · Field833/Field_833_Zone09
-说话人：绘里香
-触发器：DialogTrigger_Basic_3（场景 83306090）
-世界地图区域：72
+地点: 教室
+主视角: 阳奈
+互动角色: 绘里香
+触发器: DialogTrigger_Basic_3（场景 83306090）
 
---- 阶段 0 ---
 绘里香: 到底跑哪去了？

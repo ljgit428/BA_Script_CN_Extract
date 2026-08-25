@@ -1,9 +1,8 @@
-=== 自由会话 84305300130 ===
+自由会话——千年EXPO 84305300130
 
-场景：千年EXPO · FieldDate 84305 · Field843/Field_843_Zone03
-说话人：圣亚
-触发器：10_DialogTrigger_Location_Exception（场景 8430020）；DialogTrigger_Basic_10（场景 8430530）；DialogTrigger_Basic_11（场景 8430530） 等 6 项
-世界地图区域：843034
+地点: Big Sister Room
+主视角: 圣亚
+互动角色: 无
+触发器: 10_DialogTrigger_Location_Exception（场景 8430020）；DialogTrigger_Basic_10（场景 8430530）；DialogTrigger_Basic_11（场景 8430530） 等 6 项
 
---- 阶段 0 ---
 圣亚: 现在不可以去那边…！
